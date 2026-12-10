@@ -11,6 +11,7 @@ import './gallery-polish.css';
 import './neo-futurism.css';
 import '../packages/zaha-ui/src/styles.css';
 import './zaha.css';
+import './docs.css';
 
 export const metadata = {
   title: 'Zaha UI | Interfaces in motion',

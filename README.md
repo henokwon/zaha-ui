@@ -36,7 +36,7 @@ export function Example() {
 }
 ```
 
-The initial exports are `Button`, `Card`, `Section`, and `Badge`. Run `npm run typecheck` to check the showcase and generated package types. See the [component guide](COMPONENTS.md) for props, examples, accessibility notes, and theming. The CSS custom properties in `packages/zaha-ui/src/styles.css` can be overridden to adapt the visual theme. Three.js is used by the showcase artwork and is not a dependency of the component package.
+The initial exports are `Button`, `Card`, `Section`, and `Badge`. Run `npm run typecheck` to check the showcase and generated package types. See the [component guide](COMPONENTS.md) or the `/docs/` showcase page for examples, accessibility notes, and theming. The CSS custom properties in `packages/zaha-ui/src/styles.css` can be overridden to adapt the visual theme. Three.js is used by the showcase artwork and is not a dependency of the component package.
 
 ## Project layout
 
