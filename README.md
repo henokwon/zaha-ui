@@ -50,6 +50,9 @@ The 3D artwork falls back to CSS when motion is reduced or WebGL is unavailable.
 ## Testing
 
 Run `npm test` for component behavior tests and `npm run typecheck` for TypeScript checks. For browser tests, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. Playwright starts a local development server and tests desktop and mobile viewports, keyboard navigation, and reduced motion.
+
+CI runs type checks, component tests, browser tests, and the production build on pushes to main and pull requests.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Please open an issue to discuss significant changes before starting work. Keep components reusable and document API changes.
