@@ -1,0 +1,12 @@
+import { Button, Card, Section, Badge } from '@zaha-ui/react';
+
+<Button onClick={(event) => event.currentTarget.focus()} variant="solid">Action</Button>;
+<Button href="/about" target="_blank" variant="outline">Navigate</Button>;
+<Card as="a" href="/about" tone="dark">Link card</Card>;
+<Section aria-label="Features"><Badge>New</Badge></Section>;
+// @ts-expect-error invalid variants must be rejected
+<Button variant="sparkle">Action</Button>;
+// @ts-expect-error href links do not accept a button-only disabled attribute
+<Button href="/about" disabled>Navigate</Button>;
+// @ts-expect-error article cards do not accept href
+<Card as="article" href="/about">Card</Card>;

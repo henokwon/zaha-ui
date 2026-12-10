@@ -1,0 +1,38 @@
+/* Architectural curves and restrained metallic accents. */
+:root{--neo-line:#b7c3b6;--neo-surface:#eef1e9;--neo-forest:#173b31;--neo-copper:#ac8463;--neo-ease:cubic-bezier(.22,.65,.25,1)}
+.feature-copy:after{content:'B'}
+.world-feature{border-radius:0 clamp(70px,10vw,160px) 0 0;overflow:hidden}
+.feature-copy{background:radial-gradient(ellipse at 100% 0%,#41645770,transparent 54%),#182f29}
+.feature-copy:before{content:'';position:absolute;top:8%;right:8%;width:clamp(80px,12vw,170px);aspect-ratio:1;border:1px solid #d7c6a23d;border-radius:50%;pointer-events:none}
+.stay-layout{gap:clamp(12px,1.3vw,22px)}
+.stay-image{border-radius:4px clamp(60px,8vw,125px) 4px 4px}
+.stay-content{position:relative;overflow:hidden;border:1px solid #c6d0c2;border-radius:clamp(60px,8vw,125px) 4px 4px 4px;background:radial-gradient(ellipse at 100% 0%,#dce7db 0%,transparent 60%),#eef1e9}
+.stay-content:before{content:'';position:absolute;right:-55px;bottom:-100px;width:250px;aspect-ratio:1;border:1px solid #96ad9b55;border-radius:50%;pointer-events:none}
+.stay-content>*{position:relative}
+.stay-options{gap:8px;border:0}
+.stay-options button{border:1px solid #b7c6b6;border-radius:30px;padding:11px 14px;color:#435e50;transition:background .3s var(--neo-ease),color .3s var(--neo-ease),border-color .3s var(--neo-ease)}
+.stay-options button[aria-pressed=true]{background:var(--neo-forest);border-color:var(--neo-forest);color:#fff}
+.stay-details{padding-top:48px}
+.amenity-list{gap:10px;border:0}
+.amenity-list li{min-height:125px;padding:19px;border:1px solid #c4d0c2;border-radius:4px 28px 4px 4px;background:#eff2eb;transition:border-color .35s var(--neo-ease),background .35s var(--neo-ease)}
+.amenity-icon{background:#f8f9f3}
+.enquiry-form{border:1px solid #e6dccc;border-radius:75px 4px 4px 4px;box-shadow:0 20px 65px #49332625;padding:clamp(30px,4vw,55px)}
+.enquiry-purpose label span{border-radius:24px}
+.enquiry-fields input,.enquiry-fields select{border-bottom-color:#a5b5a3}
+.page-intro:after{content:'';display:block;width:min(240px,30%);height:1px;margin-top:40px;background:linear-gradient(90deg,var(--neo-copper),transparent)}
+.residence-row{gap:clamp(25px,5vw,75px);padding:clamp(14px,2vw,24px);border:1px solid #cbd5c9;border-radius:4px clamp(60px,8vw,120px) 4px 4px;background:#eff2eb}
+.residence-row:nth-child(even){border-radius:clamp(60px,8vw,120px) 4px 4px 4px}
+.residence-copy{padding:clamp(15px,2vw,30px)}
+.residence-img img{height:clamp(360px,40vw,520px)}
+.gallery-filters button{transition:background .3s var(--neo-ease),color .3s var(--neo-ease),border-color .3s var(--neo-ease),transform .3s var(--neo-ease)}
+.gallery-item{border:1px solid #b7c7ba;box-shadow:0 12px 26px #1d392a0d}
+.gallery-item-caption b{backdrop-filter:blur(8px);background:#173b3138}
+.visit-contact{border-left:1px solid var(--neo-copper);padding-left:24px}
+.explore-stage{border-radius:0 clamp(60px,8vw,120px) 0 0;overflow:hidden}
+.explore-panel{background:radial-gradient(ellipse at 100% 0%,#d9e6d8,transparent 55%),#eeefe6}
+.google-reviews-card{background:radial-gradient(ellipse at 50% 0%,#e3eae0,#f8f7f0 65%);box-shadow:0 20px 50px #243f2e0b}
+.pill{border-radius:2px 25px 2px 2px;transition:background .3s var(--neo-ease),color .3s var(--neo-ease),border-radius .3s var(--neo-ease)}
+@media(hover:hover){.stay-options button:hover:not([aria-pressed=true]),.gallery-filters button:hover{transform:translateY(-2px)}.amenity-list li:hover{border-color:#8ba48d;background:#f8faf5}.pill:hover{border-radius:25px 2px 2px 2px}}
+@media(max-width:800px){.world-feature{border-radius:0 65px 0 0}.stay-layout{gap:12px}.stay-image{border-radius:4px 55px 4px 4px}.stay-content{border-radius:55px 4px 4px 4px}.residence-row,.residence-row:nth-child(even){border-radius:4px 55px 4px 4px}.residence-copy{padding:10px 12px 20px}.residence-img img{height:360px}.enquiry-form{border-radius:55px 4px 4px 4px}.amenity-list li{min-height:115px;padding:16px}.explore-stage{border-radius:0 60px 0 0}}
+@media(max-width:480px){.stay-options{gap:6px}.stay-options button{font-size:11px;padding:10px}.amenity-list{gap:8px}.amenity-list li{padding:13px}.residence-img img{height:280px}.enquiry-form{padding:30px 22px}}
+@media(prefers-reduced-motion:reduce){.stay-options button,.gallery-filters button,.amenity-list li,.pill{transition:none}.stay-options button:hover,.gallery-filters button:hover{transform:none}}

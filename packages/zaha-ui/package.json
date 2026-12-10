@@ -1,0 +1,24 @@
+{
+    "name":  "@zaha-ui/react",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "description":  "Expressive React primitives for architectural interfaces.",
+    "license":  "MIT",
+    "exports":  {
+                    ".":  {
+                              "types":  "./dist/index.d.ts",
+                              "import":  "./dist/index.js",
+                              "default":  "./dist/index.js"
+                          },
+                    "./styles.css":  "./dist/styles.css"
+                },
+    "files":  [
+                  "dist",
+                  "src"
+              ],
+    "peerDependencies":  {
+                             "react":  "\u003e=18",
+                             "react-dom":  "\u003e=18"
+                         }
+}
