@@ -47,6 +47,10 @@ The initial exports are `Button`, `Card`, `Section`, `Badge`, `Input`, `Dialog`,
 The 3D artwork falls back to CSS when motion is reduced or WebGL is unavailable. Contributions should support keyboard navigation and reduced motion, and avoid requiring Three.js for ordinary components.
 
 
+## Design research
+
+Read the [design and mathematical principles](docs/design-principles.md), and open `/lab/` locally to explore a parametric shape and generate CSS.
+
 ## Testing
 
 Run `npm test` for component behavior tests and `npm run typecheck` for TypeScript checks. For browser tests, install Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. Playwright starts a local development server and tests desktop and mobile viewports, keyboard navigation, and reduced motion.
