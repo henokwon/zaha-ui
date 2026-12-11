@@ -30,3 +30,25 @@ test('input examples have labels and connected guidance', async ({ page }) => {
   await expect(name).toHaveAttribute('aria-invalid', 'true');
   await expect(name).toHaveAccessibleDescription('Enter your name.');
 });
+test('dialog manages keyboard dismissal and returns focus', async ({ page }) => {
+  await page.goto('/docs/', { waitUntil: 'domcontentloaded' });
+  const trigger = page.getByRole('button', { name: /Open dialog/ });
+  await trigger.click();
+  const dialog = page.getByRole('dialog', { name: 'Make room for ideas.' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAccessibleDescription('A little space to focus on what matters.');
+  await expect(dialog.getByRole('button', { name: 'Close dialog' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(dialog.getByRole('button', { name: /Sounds good/ })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await dialog.getByRole('button', { name: 'Close dialog' }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.mouse.click(4, 4);
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});

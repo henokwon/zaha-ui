@@ -1,4 +1,4 @@
-﻿import React, { type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
+import React, { type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
 
 const cx = (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(' ');
 
@@ -63,3 +63,4 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
     {hasError && <div className="zaha-input-error" id={errorId}>{error}</div>}
   </div>;
 });
+export { Dialog, type DialogProps } from './dialog.tsx';

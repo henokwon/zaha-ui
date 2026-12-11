@@ -22,7 +22,8 @@
                                             {
                                                 "name":  "next"
                                             }
-                                        ]
+                                        ],
+                            "rewriteRelativeImportExtensions":  true
                         },
     "include":  [
                     "next-env.d.ts",

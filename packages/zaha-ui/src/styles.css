@@ -32,3 +32,12 @@
 .zaha-input-description { color:var(--zaha-muted); }
 .zaha-input-error { color:#a1382c; }
 @media (prefers-reduced-motion: reduce) { .zaha-input { transition:none; } }
+.zaha-dialog { width:min(90vw, 520px); max-width:none; padding:0; border:1px solid #c8d5c4; border-radius:1.5rem 4rem 1.5rem 1.5rem; color:var(--zaha-ink); background:var(--zaha-surface); box-shadow:0 24px 80px #071a1280; }
+.zaha-dialog::backdrop { background:rgba(12,30,22,.7); }
+.zaha-dialog-content { padding:2rem; }
+.zaha-dialog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+.zaha-dialog-header h2 { margin:0; font:500 2rem/1.1 Georgia,serif; letter-spacing:-.03em; }
+.zaha-dialog-close { flex:none; display:grid; place-items:center; width:2.5rem; height:2.5rem; border:1px solid #a7b7a6; border-radius:50%; background:transparent; color:var(--zaha-ink); font-size:1.4rem; cursor:pointer; }
+.zaha-dialog-close:focus-visible { outline:3px solid #8ac323; outline-offset:3px; }
+.zaha-dialog-description { color:var(--zaha-muted); font-size:.9rem; line-height:1.6; }
+.zaha-dialog-body { margin-top:1.5rem; }

@@ -4,7 +4,7 @@ Zaha's React components are early-stage primitives. Import the stylesheet once n
 
 ```jsx
 import '@zaha-ui/react/styles.css';
-import { Button, Card, Section, Badge, Input } from '@zaha-ui/react';
+import { Button, Card, Section, Badge, Input, Dialog } from '@zaha-ui/react';
 ```
 
 ## Button
@@ -56,6 +56,19 @@ Use `Badge` for a short label. It renders a `span` and forwards native attribute
 <Input label="Email" type="email" description="We will only use this to reply." />
 <Input label="Name" error="Enter your name." />
 ```
+## Dialog
+
+`Dialog` is a controlled modal using the native HTML dialog element. Pass `open`, `onOpenChange`, and a descriptive `title`. Escape, the close button, and backdrop clicks request closure through `onOpenChange(false)`. Native modal behavior keeps focus within the dialog and returns focus when it closes. The optional `description` supplies additional context, and `closeLabel` customizes the close button's accessible name.
+
+```jsx
+const [open, setOpen] = useState(false);
+<Button onClick={() => setOpen(true)}>Open dialog</Button>
+<Dialog open={open} onOpenChange={setOpen} title="Details">
+  <p>Dialog content</p>
+</Dialog>
+```
+
+In Next.js, render the dialog in a client component. Manage `open` state in the parent and respond to `onOpenChange`.
 ## Theming and motion
 
 Override the CSS custom properties defined in `packages/zaha-ui/src/styles.css` within a selector that wraps your components. For example:

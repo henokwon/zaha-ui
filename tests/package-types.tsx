@@ -1,4 +1,4 @@
-import { Button, Card, Section, Badge, Input } from '@zaha-ui/react';
+import { Button, Card, Section, Badge, Input, Dialog } from '@zaha-ui/react';
 
 <Button onClick={(event) => event.currentTarget.focus()} variant="solid">Action</Button>;
 <Button href="/about" target="_blank" variant="outline">Navigate</Button>;
@@ -13,3 +13,7 @@ import { Button, Card, Section, Badge, Input } from '@zaha-ui/react';
 <Input label="Email" type="email" description="Private" />;
 // @ts-expect-error inputs require an accessible label
 <Input placeholder="Email" />;
+
+<Dialog open={false} onOpenChange={(open) => console.log(open)} title="Details">Content</Dialog>;
+// @ts-expect-error dialogs require an accessible title
+<Dialog open={false} onOpenChange={() => {}}>Content</Dialog>;
