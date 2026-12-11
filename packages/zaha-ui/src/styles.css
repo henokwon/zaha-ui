@@ -56,3 +56,6 @@
   .zaha-navigation-links { align-items:stretch; flex-direction:column; gap:0; }
   .zaha-navigation-links a { padding:.8rem 0; border-top:1px solid #dce4d8; }
 }
+.zaha-surface { position:relative; isolation:isolate; min-width:0; padding:clamp(1.5rem, 4vw, 3rem); color:var(--zaha-ink); background:var(--zaha-surface); border:1px solid rgba(27,41,38,.13); border-radius:var(--zaha-radius); }
+.zaha-surface-shape { position:absolute; z-index:-1; inset:0; pointer-events:none; background:linear-gradient(135deg, #dcf7c7, #a9d2bd); }
+.zaha-surface-content { position:relative; }

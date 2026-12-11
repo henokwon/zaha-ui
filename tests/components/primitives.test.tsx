@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Badge, Button, Card, Input, Navigation, Section } from '../../packages/zaha-ui/src/index';
+import { Badge, Button, Card, Input, Navigation, Section, Surface } from '../../packages/zaha-ui/src/index';
 
 describe('Button', () => {
   it('invokes an action when activated and defaults to type button', async () => {
@@ -91,5 +91,17 @@ describe('Navigation', () => {
     await user.keyboard('{Escape}');
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     expect(toggle).toHaveFocus();
+  });
+});
+describe('Surface', () => {
+  it('keeps interactive content outside its decorative layer', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Surface preset="flow"><a href="/about">Learn more</a></Surface>);
+    const decoration = container.querySelector('.zaha-surface-shape');
+    const link = screen.getByRole('link', { name: 'Learn more' });
+    expect(decoration).toHaveAttribute('aria-hidden', 'true');
+    expect(decoration).not.toContainElement(link);
+    await user.tab();
+    expect(link).toHaveFocus();
   });
 });

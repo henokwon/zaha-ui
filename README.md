@@ -36,8 +36,18 @@ export function Example() {
 }
 ```
 
-The initial exports are `Button`, `Card`, `Section`, `Badge`, `Input`, `Dialog`, and `Navigation`. Run `npm run typecheck` to check the showcase and generated package types. See the [component documentation](https://banna-apartments.henokwon.workers.dev/docs/) for examples, accessibility notes, and theming, or visit `/docs/` when running locally. The CSS custom properties in `packages/zaha-ui/src/styles.css` can be overridden to adapt the visual theme. Three.js is used by the showcase artwork and is not a dependency of the component package.
+The initial exports are `Button`, `Card`, `Section`, `Badge`, `Input`, `Dialog`, `Navigation`, and `Surface`. Run `npm run typecheck` to check the showcase and generated package types. See the [component documentation](https://banna-apartments.henokwon.workers.dev/docs/) for examples, accessibility notes, and theming, or visit `/docs/` when running locally. The CSS custom properties in `packages/zaha-ui/src/styles.css` can be overridden to adapt the visual theme. Three.js is used by the showcase artwork and is not a dependency of the component package.
 
+For example, after importing `@zaha-ui/react/styles.css`:
+
+```jsx
+import { Surface } from '@zaha-ui/react';
+
+<Surface preset="flow">
+  <h2>Room to imagine.</h2>
+  <a href="/work">Explore work</a>
+</Surface>
+```
 ## Project layout
 
 - `packages/zaha-ui/` — React primitives and CSS tokens.
@@ -46,6 +56,10 @@ The initial exports are `Button`, `Card`, `Section`, `Badge`, `Input`, `Dialog`,
 
 The 3D artwork falls back to CSS when motion is reduced or WebGL is unavailable. Contributions should support keyboard navigation and reduced motion, and avoid requiring Three.js for ordinary components.
 
+
+## Design research
+
+Read the [design and mathematical principles](docs/design-principles.md), and open `/lab/` locally to explore parametric shapes and the `Surface` component. `Surface` supports `calm` and `flow` presets; content stays outside its decorative shape. The React-independent geometry functions are available from `@zaha-ui/react/geometry`, although the containing package is currently distributed as the React package.
 
 ## Testing
 

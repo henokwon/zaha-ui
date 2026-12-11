@@ -1,4 +1,5 @@
 import React, { type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
+import { shapePoints, shapePolygon } from './geometry.ts';
 
 const cx = (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(' ');
 
@@ -66,3 +67,19 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
 export { Dialog, type DialogProps } from './dialog.tsx';
 
 export { Navigation, type NavigationProps, type NavigationLink } from './navigation.tsx';
+
+export type SurfacePreset = 'calm' | 'flow';
+export type SurfaceProps = ComponentPropsWithoutRef<'div'> & { preset?: SurfacePreset };
+
+const surfaceShapes: Record<SurfacePreset, string> = {
+  calm: shapePolygon(shapePoints(3.5, 0.04, 2)),
+  flow: shapePolygon(shapePoints(2.6, 0.16, 3)),
+};
+
+/** A decorative geometry layer behind ordinary, unclipped content. */
+export function Surface({ preset = 'calm', className, children, ...props }: SurfaceProps) {
+  return <div {...props} className={cx('zaha-surface', className)}>
+    <div className="zaha-surface-shape" aria-hidden="true" style={{ clipPath: surfaceShapes[preset] }} />
+    <div className="zaha-surface-content">{children}</div>
+  </div>;
+}
