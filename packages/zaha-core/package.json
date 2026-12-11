@@ -1,0 +1,1 @@
+{"name":"@zaha-ui/core","version":"0.1.0","private":true,"description":"Framework-neutral design tokens and component styles for Zaha UI.","license":"MIT","exports":{"./styles.css":"./styles.css","./tokens.css":"./tokens.css","./components.css":"./components.css"},"files":["styles.css","tokens.css","components.css","LICENSE"]}

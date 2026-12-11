@@ -1,12 +1,3 @@
-:root {
-  --zaha-ink: #1b2926;
-  --zaha-paper: #f2f1e9;
-  --zaha-surface: #fffef8;
-  --zaha-accent: #c6ff5b;
-  --zaha-muted: #63706a;
-  --zaha-radius: 1.6rem;
-  --zaha-ease: cubic-bezier(.22, 1, .36, 1);
-}
 .zaha-button { display:inline-flex; align-items:center; justify-content:center; gap:1.5rem; border:1px solid transparent; border-radius:999px; padding:1rem 1.4rem; font:inherit; font-size:.8rem; font-weight:700; text-decoration:none; cursor:pointer; transition:transform .3s var(--zaha-ease), background .3s, color .3s; }
 .zaha-button:hover { transform:translateY(-3px); }
 .zaha-button:focus-visible { outline:3px solid #8ac323; outline-offset:4px; }
