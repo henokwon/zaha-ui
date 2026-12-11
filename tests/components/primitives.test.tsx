@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Badge, Button, Card, Section } from '../../packages/zaha-ui/src/index';
+import { Badge, Button, Card, Input, Section } from '../../packages/zaha-ui/src/index';
 
 describe('Button', () => {
   it('invokes an action when activated and defaults to type button', async () => {
@@ -46,5 +46,29 @@ describe('surfaces and labels', () => {
     expect(screen.getByRole('region', { name: 'Features' })).toBeInTheDocument();
     expect(screen.getByRole('article')).toHaveClass('zaha-card--dark');
     expect(screen.getByText('New')).toHaveClass('zaha-badge');
+  });
+});
+describe('Input', () => {
+  it('connects its label and help text and supports typing', async () => {
+    const user = userEvent.setup();
+    render(<Input label="Email address" type="email" description="We will send a reply." />);
+    const input = screen.getByRole('textbox', { name: 'Email address' });
+    expect(input).toHaveAccessibleDescription('We will send a reply.');
+    await user.type(input, 'hello@example.com');
+    expect(input).toHaveValue('hello@example.com');
+  });
+
+  it('reports errors and preserves external descriptions', () => {
+    render(<><span id="external-help">Required for contact.</span><Input label="Email" aria-describedby="external-help" description="Use your email." error="Enter a valid email." /></>);
+    const input = screen.getByRole('textbox', { name: 'Email' });
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAccessibleDescription('Required for contact. Use your email. Enter a valid email.');
+  });
+
+  it('keeps generated labels distinct and supports explicit IDs', () => {
+    render(<><Input label="First name" /><Input label="Last name" /><Input id="email-field" label="Email" disabled /></>);
+    expect(screen.getByRole('textbox', { name: 'First name' }).id).not.toBe(screen.getByRole('textbox', { name: 'Last name' }).id);
+    expect(screen.getByLabelText('Email')).toHaveAttribute('id', 'email-field');
+    expect(screen.getByLabelText('Email')).toBeDisabled();
   });
 });

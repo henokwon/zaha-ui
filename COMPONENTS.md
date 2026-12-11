@@ -1,10 +1,10 @@
-﻿# Zaha UI component guide
+# Zaha UI component guide
 
 Zaha's React components are early-stage primitives. Import the stylesheet once near the root of your application:
 
 ```jsx
 import '@zaha-ui/react/styles.css';
-import { Button, Card, Section, Badge } from '@zaha-ui/react';
+import { Button, Card, Section, Badge, Input } from '@zaha-ui/react';
 ```
 
 ## Button
@@ -48,6 +48,14 @@ Use `Badge` for a short label. It renders a `span` and forwards native attribute
 <Badge>New release</Badge>
 ```
 
+## Input
+
+`Input` renders a labeled form field. The `label` prop is required. Use `description` for helper text and `error` for a validation message; both are associated with the input for assistive technology. The input is marked invalid when an error is present. Native input props and refs are supported.
+
+```jsx
+<Input label="Email" type="email" description="We will only use this to reply." />
+<Input label="Name" error="Enter your name." />
+```
 ## Theming and motion
 
 Override the CSS custom properties defined in `packages/zaha-ui/src/styles.css` within a selector that wraps your components. For example:

@@ -20,3 +20,13 @@ test('copy controls report clipboard success', async ({ page, context }) => {
   await expect(page.getByRole('status').first()).toHaveText('Copied');
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('npm run build:ui');
 });
+test('input examples have labels and connected guidance', async ({ page }) => {
+  await page.goto('/docs/', { waitUntil: 'domcontentloaded' });
+  const email = page.getByRole('textbox', { name: 'Email address' });
+  await expect(email).toHaveAccessibleDescription('We will only use this to reply.');
+  await email.fill('hello@example.com');
+  await expect(email).toHaveValue('hello@example.com');
+  const name = page.getByRole('textbox', { name: 'Name', exact: true });
+  await expect(name).toHaveAttribute('aria-invalid', 'true');
+  await expect(name).toHaveAccessibleDescription('Enter your name.');
+});

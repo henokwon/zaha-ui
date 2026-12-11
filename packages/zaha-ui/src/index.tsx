@@ -37,3 +37,29 @@ export function Section<E extends ElementType = 'section'>({ as, children, class
 export function Badge({ children, className, ...props }: BadgeProps) {
   return <span {...props} className={cx('zaha-badge', className)}>{children}</span>;
 }
+
+export type InputProps = Omit<ComponentPropsWithoutRef<'input'>, 'children'> & {
+  label: string;
+  description?: ReactNode;
+  error?: ReactNode;
+  containerClassName?: string;
+};
+
+/** A labeled input with connected helper and error messages. */
+export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
+  { label, description, error, id, className, containerClassName, 'aria-describedby': describedBy, 'aria-invalid': invalid, ...props }, ref,
+) {
+  const generatedId = React.useId();
+  const inputId = id || `zaha-input-${generatedId}`;
+  const hasDescription = description !== undefined && description !== null && description !== false && description !== '';
+  const hasError = error !== undefined && error !== null && error !== false && error !== '';
+  const descriptionId = `${inputId}-description`;
+  const errorId = `${inputId}-error`;
+  const descriptions = [describedBy, hasDescription && descriptionId, hasError && errorId].filter(Boolean).join(' ') || undefined;
+  return <div className={cx('zaha-input-group', containerClassName)}>
+    <label className="zaha-input-label" htmlFor={inputId}>{label}</label>
+    <input {...props} ref={ref} id={inputId} className={cx('zaha-input', className)} aria-describedby={descriptions} aria-invalid={hasError ? true : invalid} />
+    {hasDescription && <div className="zaha-input-description" id={descriptionId}>{description}</div>}
+    {hasError && <div className="zaha-input-error" id={errorId}>{error}</div>}
+  </div>;
+});

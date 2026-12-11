@@ -19,3 +19,16 @@
 .zaha-section { width:min(100% - 3rem, 1340px); margin-inline:auto; }
 .zaha-badge { display:inline-flex; align-items:center; gap:.5rem; border:1px solid currentColor; border-radius:999px; padding:.55rem .8rem; font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
 @media (prefers-reduced-motion: reduce) { .zaha-button { transition:none; } .zaha-button:hover { transform:none; } }
+
+.zaha-input-group { display:flex; flex-direction:column; gap:.55rem; width:100%; color:var(--zaha-ink); }
+.zaha-input-label { font-size:.75rem; font-weight:700; letter-spacing:.02em; }
+.zaha-input { width:100%; min-width:0; padding:.95rem 1.1rem; border:1px solid #a7b7a6; border-radius:1.1rem 1.8rem 1.1rem 1.1rem; color:var(--zaha-ink); background:var(--zaha-surface); font:inherit; font-size:.9rem; transition:border-color .2s, box-shadow .2s; }
+.zaha-input::placeholder { color:#79897c; opacity:1; }
+.zaha-input:hover:not(:disabled) { border-color:#617b64; }
+.zaha-input:focus-visible { outline:3px solid #8ac323; outline-offset:3px; border-color:#557050; }
+.zaha-input[aria-invalid="true"] { border-color:#ac4436; }
+.zaha-input:disabled { opacity:.55; cursor:not-allowed; }
+.zaha-input-description, .zaha-input-error { font-size:.73rem; line-height:1.5; }
+.zaha-input-description { color:var(--zaha-muted); }
+.zaha-input-error { color:#a1382c; }
+@media (prefers-reduced-motion: reduce) { .zaha-input { transition:none; } }

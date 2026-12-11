@@ -1,4 +1,4 @@
-import { Button, Card, Section, Badge } from '@zaha-ui/react';
+import { Button, Card, Section, Badge, Input } from '@zaha-ui/react';
 
 <Button onClick={(event) => event.currentTarget.focus()} variant="solid">Action</Button>;
 <Button href="/about" target="_blank" variant="outline">Navigate</Button>;
@@ -10,3 +10,6 @@ import { Button, Card, Section, Badge } from '@zaha-ui/react';
 <Button href="/about" disabled>Navigate</Button>;
 // @ts-expect-error article cards do not accept href
 <Card as="article" href="/about">Card</Card>;
+<Input label="Email" type="email" description="Private" />;
+// @ts-expect-error inputs require an accessible label
+<Input placeholder="Email" />;
