@@ -4,7 +4,7 @@ Zaha's React components are early-stage primitives. Import the stylesheet once n
 
 ```jsx
 import '@zaha-ui/react/styles.css';
-import { Button, Card, Section, Badge, Input, Dialog } from '@zaha-ui/react';
+import { Button, Card, Section, Badge, Input, Dialog, Navigation } from '@zaha-ui/react';
 ```
 
 ## Button
@@ -69,6 +69,15 @@ const [open, setOpen] = useState(false);
 ```
 
 In Next.js, render the dialog in a client component. Manage `open` state in the parent and respond to `onOpenChange`.
+## Navigation
+
+`Navigation` provides a branded responsive navigation. Pass a text `brand` and an array of `links` with `label` and `href`; mark the active link with `current: true`. The optional `brandHref` defaults to `/`, `label` names the navigation landmark, and `action` accepts an optional action element. On smaller screens the menu button exposes its expanded state and Escape closes the menu and returns focus to the toggle.
+
+```jsx
+<Navigation brand="atelier" links={[{ label: 'Work', href: '/work' }]} />
+```
+
+In Next.js, the navigation is a client component. Links use standard HTML anchors.
 ## Theming and motion
 
 Override the CSS custom properties defined in `packages/zaha-ui/src/styles.css` within a selector that wraps your components. For example:

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Badge, Button, Card, Input, Section } from '../../packages/zaha-ui/src/index';
+import { Badge, Button, Card, Input, Navigation, Section } from '../../packages/zaha-ui/src/index';
 
 describe('Button', () => {
   it('invokes an action when activated and defaults to type button', async () => {
@@ -70,5 +70,26 @@ describe('Input', () => {
     expect(screen.getByRole('textbox', { name: 'First name' }).id).not.toBe(screen.getByRole('textbox', { name: 'Last name' }).id);
     expect(screen.getByLabelText('Email')).toHaveAttribute('id', 'email-field');
     expect(screen.getByLabelText('Email')).toBeDisabled();
+  });
+});
+describe('Navigation', () => {
+  it('exposes links and marks the current page', () => {
+    render(<Navigation brand="Atelier" label="Example navigation" links={[{ label: 'Work', href: '/work', current: true }]} />);
+    expect(screen.getByRole('link', { name: 'Atelier' })).toHaveAttribute('href', '/');
+    const menu = screen.getByRole('navigation', { name: 'Example navigation' });
+    expect(menu).toContainElement(screen.getByRole('link', { name: 'Work', current: 'page' }));
+  });
+
+  it('toggles the menu and returns focus when Escape is pressed', async () => {
+    const user = userEvent.setup();
+    render(<Navigation brand="Atelier" links={[{ label: 'About', href: '/about' }]} />);
+    const toggle = screen.getByRole('button', { name: 'Menu' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await user.tab();
+    await user.keyboard('{Escape}');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
   });
 });

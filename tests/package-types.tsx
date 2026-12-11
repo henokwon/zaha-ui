@@ -1,4 +1,4 @@
-import { Button, Card, Section, Badge, Input, Dialog } from '@zaha-ui/react';
+import { Button, Card, Section, Badge, Input, Dialog, Navigation } from '@zaha-ui/react';
 
 <Button onClick={(event) => event.currentTarget.focus()} variant="solid">Action</Button>;
 <Button href="/about" target="_blank" variant="outline">Navigate</Button>;
@@ -17,3 +17,7 @@ import { Button, Card, Section, Badge, Input, Dialog } from '@zaha-ui/react';
 <Dialog open={false} onOpenChange={(open) => console.log(open)} title="Details">Content</Dialog>;
 // @ts-expect-error dialogs require an accessible title
 <Dialog open={false} onOpenChange={() => {}}>Content</Dialog>;
+
+<Navigation brand="Atelier" links={[{ label: 'Work', href: '/work' }]} />;
+// @ts-expect-error navigation links need a destination
+<Navigation brand="Atelier" links={[{ label: 'Work' }]} />;
