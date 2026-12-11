@@ -64,3 +64,5 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   </div>;
 });
 export { Dialog, type DialogProps } from './dialog.tsx';
+
+export { Navigation, type NavigationProps, type NavigationLink } from './navigation.tsx';

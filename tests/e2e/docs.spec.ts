@@ -52,3 +52,22 @@ test('dialog manages keyboard dismissal and returns focus', async ({ page }) => 
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
 });
+test('navigation adapts and its mobile menu closes with Escape', async ({ page, isMobile }) => {
+  await page.goto('/docs/', { waitUntil: 'domcontentloaded' });
+  const example = page.getByRole('navigation', { name: 'Example navigation' });
+  const toggle = page.getByRole('button', { name: /^(Menu|Close)$/ });
+  if (isMobile) {
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(example).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(example.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page');
+    await page.keyboard.press('Escape');
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(example).toBeHidden();
+  } else {
+    await expect(toggle).toBeHidden();
+    await expect(example.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'page');
+  }
+});
