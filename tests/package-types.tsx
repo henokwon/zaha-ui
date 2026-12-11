@@ -1,4 +1,4 @@
-import { Button, Card, Section, Badge, Input, Dialog, Navigation } from '@zaha-ui/react';
+import { Button, Card, Section, Badge, Input, Dialog, Navigation, Surface } from '@zaha-ui/react';
 
 <Button onClick={(event) => event.currentTarget.focus()} variant="solid">Action</Button>;
 <Button href="/about" target="_blank" variant="outline">Navigate</Button>;
@@ -21,3 +21,7 @@ import { Button, Card, Section, Badge, Input, Dialog, Navigation } from '@zaha-u
 <Navigation brand="Atelier" links={[{ label: 'Work', href: '/work' }]} />;
 // @ts-expect-error navigation links need a destination
 <Navigation brand="Atelier" links={[{ label: 'Work' }]} />;
+
+<Surface preset="flow" aria-label="Featured"><a href="/about">Explore</a></Surface>;
+// @ts-expect-error unsupported surface presets must be rejected
+<Surface preset="unknown">Content</Surface>;

@@ -24,6 +24,8 @@ y(t) = cy + b r(t) s(sin(t), 2/n)
 
 Visit `/lab/` to experiment and select the generated CSS. It is a sampled polygon, not an exact curved path; evaluate it at the size where it will be used. Apply it to a decorative layer so clipped text and focus indicators remain usable. The lab contains no automatic animation. If future experiments introduce motion, provide a reduced-motion alternative.
 
+The React `Surface` component uses two fixed, tested presets from the same geometry. Its shape is a separate decorative layer and does not clip its children. The geometry module has no React dependency; it is currently exported as `@zaha-ui/react/geometry` and can be moved to a standalone package when its API stabilizes.
+
 Possible future studies include Bézier curves for paths, 3D surfaces, and responsive parameter ranges. Prototype and evaluate each before making it part of the component API.
 
 ## References

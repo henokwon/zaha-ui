@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shapePoints, shapePolygon } from '../../app/lib/shape';
+import { shapePoints, shapePolygon } from '../../packages/zaha-ui/src/geometry';
 
 describe('shape geometry', () => {
   it('produces an ellipse when the exponent is two and the wave is zero', () => {

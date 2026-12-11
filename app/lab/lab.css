@@ -24,3 +24,13 @@
 .lab-output textarea { grid-column:2; width:100%; min-height:7rem; box-sizing:border-box; resize:vertical; border:1px solid #ffffff45; border-radius:1rem; padding:1rem; color:#e6f5df; background:#0b1712; font: .75rem/1.5 monospace; }
 .lab-footer { border-top:1px solid #ffffff35; border-bottom:0; color:#b6c9bc; }
 @media(max-width:760px) { .lab-layout,.lab-output { grid-template-columns:1fr; } .lab-layout { padding:3rem 0; } .lab-output textarea { grid-column:1; } .lab-stage { border-radius:1.5rem 4rem 1.5rem 1.5rem; } }
+.lab-presets { border-top:1px solid #ffffff35; padding:4rem 0 5rem; }
+.lab-presets>h2 { margin:1rem 0; font:400 clamp(2.7rem,5vw,4.8rem)/1 Georgia,serif; letter-spacing:-.06em; color:#c6ff9c; }
+.lab-presets>p { max-width:40rem; color:#c2d1c7; line-height:1.7; }
+.lab-preset-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:2rem; }
+.lab-preset-grid .zaha-surface { min-height:17rem; display:flex; align-items:flex-end; }
+.lab-preset-grid .zaha-surface span { font-size:.65rem; font-weight:700; letter-spacing:.12em; }
+.lab-preset-grid .zaha-surface h3 { margin:1rem 0; font:400 2rem/1 Georgia,serif; }
+.lab-preset-grid .zaha-surface p { line-height:1.5; }
+.lab-preset-grid .zaha-surface a { display:inline-block; padding:.4rem 0; font-size:.8rem; font-weight:700; text-decoration:underline; text-underline-offset:.2rem; }
+@media(max-width:760px) { .lab-preset-grid { grid-template-columns:1fr; } }
