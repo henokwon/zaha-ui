@@ -1,0 +1,9 @@
+:root {
+  --zaha-ink: #1b2926;
+  --zaha-paper: #f2f1e9;
+  --zaha-surface: #fffef8;
+  --zaha-accent: #c6ff5b;
+  --zaha-muted: #63706a;
+  --zaha-radius: 1.6rem;
+  --zaha-ease: cubic-bezier(.22, 1, .36, 1);
+}

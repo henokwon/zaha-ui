@@ -36,11 +36,24 @@ export function Example() {
 }
 ```
 
-The initial exports are `Button`, `Card`, `Section`, `Badge`, `Input`, `Dialog`, and `Navigation`. Run `npm run typecheck` to check the showcase and generated package types. See the [component documentation](https://banna-apartments.henokwon.workers.dev/docs/) for examples, accessibility notes, and theming, or visit `/docs/` when running locally. The CSS custom properties in `packages/zaha-ui/src/styles.css` can be overridden to adapt the visual theme. Three.js is used by the showcase artwork and is not a dependency of the component package.
+The initial exports are `Button`, `Card`, `Section`, `Badge`, `Input`, `Dialog`, and `Navigation`. Run `npm run typecheck` to check the showcase and generated package types. See the [component documentation](https://banna-apartments.henokwon.workers.dev/docs/) for examples, accessibility notes, and theming, or visit `/docs/` when running locally. The CSS custom properties in `packages/zaha-core/tokens.css` can be overridden to adapt the visual theme. Three.js is used by the showcase artwork and is not a dependency of the component package.
+
+## Framework-neutral styles
+
+`@zaha-ui/core` contains CSS only and has no framework or JavaScript dependencies. It is a local, unpublished package. Install it from another application using its relative path:
+
+```sh
+npm install ../path-to-this-repository/packages/zaha-core
+```
+
+Import `@zaha-ui/core/styles.css` through your build tool to use the tokens and component classes, or import `@zaha-ui/core/tokens.css` for tokens alone. For example, plain HTML can use `<button class="zaha-button zaha-button--solid">Explore</button>` after loading the stylesheet. The React package continues to provide `@zaha-ui/react/styles.css` with the same styles included; do not load both stylesheets on the same page.
+
+The CSS is portable, but it does not provide interaction or accessibility behavior. Dialogs, navigation menus, and form validation need appropriate semantic markup and framework-specific behavior. React is the only supported component adapter today.
 
 ## Project layout
 
-- `packages/zaha-ui/` — React primitives and CSS tokens.
+- `packages/zaha-core/` — framework-neutral CSS tokens and component styles.
+- `packages/zaha-ui/` — React components built on the shared styles.
 - `app/page.tsx` and `app/zaha.css` — the showcase.
 - `app/components/ZahaSculpture.tsx` — optional showcase artwork, dynamically loading Three.js.
 

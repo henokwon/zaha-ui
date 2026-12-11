@@ -9,7 +9,7 @@ import './journey.css';
 import './polish.css';
 import './gallery-polish.css';
 import './neo-futurism.css';
-import '../packages/zaha-ui/src/styles.css';
+import '../packages/zaha-core/styles.css';
 import './zaha.css';
 import './docs.css';
 
